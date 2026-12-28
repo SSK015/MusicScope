@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+  source-policy:
+    name: Source Policy & Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check English-only first-party source
+        run: python scripts/check_english.py
+      - name: Compile-check Python scripts and packages
+        run: python -m compileall -q backend viewer scripts deploy tests
+
+  backend-tests:
+    name: Backend & Deploy Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install lightweight test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install \
+            fastapi==0.115.14 \
+            uvicorn==0.34.3 \
+            python-multipart==0.0.20 \
+            numpy==1.26.4 \
+            scipy==1.15.3 \
+            librosa==0.11.0 \
+            soundfile==0.13.1 \
+            imageio-ffmpeg==0.6.0 \
+            pytest==8.4.1 \
+            httpx==0.28.1
+      - name: Run backend and segment-import tests
+        run: pytest tests/ deploy/test_import_segments.py
+
+  viewer-tests:
+    name: Hosted Viewer Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install viewer test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r viewer/requirements-dev.txt
+      - name: Run viewer unit & security tests
+        env:
+          PYTHONPATH: viewer
+        run: pytest viewer/tests
+
+  frontend:
+    name: Frontend & Stage Scene Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Run TypeScript & Stage scene unit tests
+        run: npm test
+      - name: Typecheck and build production bundle
+        run: npm run build

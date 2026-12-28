@@ -1,0 +1,32 @@
+[Unit]
+Description=MusicScope authenticated hosted viewer (local inference remains offline)
+After=network.target
+
+[Service]
+Type=simple
+User=musicscope
+Group=musicscope
+WorkingDirectory=/opt/musicscope/current
+Environment=MUSICSCOPE_DATA=/var/lib/musicscope
+Environment=MUSICSCOPE_FRONTEND=/opt/musicscope/current/frontend/dist
+Environment=MUSICSCOPE_PUBLIC_BASE=/musicscope
+Environment=MUSICSCOPE_ORIGIN=https://musicscope.example.com
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/musicscope/.venv/bin/python -m uvicorn musicscope_viewer.app:app --app-dir /opt/musicscope/current/viewer --host 127.0.0.1 --port 8766 --workers 1 --proxy-headers --forwarded-allow-ips 127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=3
+UMask=0077
+MemoryMax=256M
+MemorySwapMax=64M
+CPUQuota=25%
+TasksMax=64
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/musicscope
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

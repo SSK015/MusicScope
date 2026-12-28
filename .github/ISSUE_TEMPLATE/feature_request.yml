@@ -1,0 +1,24 @@
+name: Feature Request
+description: Suggest a new visualization mode, model adapter, or workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What workflow or limitation would this feature improve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this working (CLI flag, UI control, model integration, etc.).
+    validations:
+      required: true
+  - type: textarea
+    id: licensing
+    attributes:
+      label: Model / dependency licensing notes (if applicable)
+      description: If proposing a new model or library, please include its upstream repository and both code and weight licenses (MusicScope source is AGPL-3.0-only).

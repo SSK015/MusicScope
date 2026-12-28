@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Stage MV Documentation
+    url: https://github.com/SSK015/MusicScope/blob/main/docs/STAGE_MV.md
+    about: CLI flags, model directory layout, and environment variables for Stage rendering
+  - name: Security Vulnerability Reporting
+    url: https://github.com/SSK015/MusicScope/blob/main/SECURITY.md
+    about: Please report security issues privately rather than opening a public issue

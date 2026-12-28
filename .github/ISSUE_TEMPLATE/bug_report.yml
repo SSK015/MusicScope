@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a defect in MusicScope analysis, Stage MV rendering, Web Studio, or hosted viewer
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Stage MV Renderer (make_mv.py, render_stage_video.py, stage_gpu_renderer.py, stage_node_bridge.py)
+        - GPU Analysis / Multi-Instrument / Harmony (stage_gpu_analysis.py, stage_instruments.py, stage_harmony.py)
+        - Local Web Studio (backend + frontend)
+        - Hosted Viewer / Deployment (viewer + deploy)
+        - Setup / Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact command or UI steps. Please do not upload copyrighted audio files; mention format, sample rate, and duration instead.
+      placeholder: |
+        1. Run `python scripts/make_mv.py sample.ogg --highlight 20`
+        2. Observe error...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS: Windows 11 / Ubuntu 22.04 / macOS
+        - Python: 3.11.x
+        - Node.js: 22.x
+        - GPU / CUDA: RTX 4060 / CPU only
+        - Browser (for Stage rendering): Edge / Chrome / Chromium version
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Traceback
+      render: text

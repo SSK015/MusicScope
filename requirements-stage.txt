@@ -1,0 +1,27 @@
+# Dependencies for the Stage MV (V15.2) native GPU renderer, 6-stem separation,
+# multi-instrument transcription, and adaptive local vocal lyrics pipeline.
+# Install PyTorch/torchaudio and base requirements.txt first.
+# Stage rendering can also run in browser/CPU fallback mode (--renderer browser --no-multi-instruments).
+
+# Fast native AVX2 Direct-NV12 + PyAV h264_nvenc/x264 Stage renderer
+av>=12.0.0
+numba>=0.59.0
+Pillow>=10.0.0
+
+# Default fast FP16 6-stem separation (also included in base requirements.txt)
+demucs==4.0.1
+
+# Multi-instrument note transcription (YourMT3+ with direct mido extraction)
+mt3-infer @ git+https://github.com/openmirlab/mt3-infer.git
+mido>=1.3.0
+
+# Adaptive local vocal lyrics (Mandarin, Japanese, English; base -> small auto-upgrade)
+faster-whisper>=1.0.0
+
+# Optional: alternative BS-RoFormer-SW 6-stem backend (--separator roformer)
+# bs-roformer-infer @ git+https://github.com/openmirlab/bs-roformer-infer.git
+# ml-collections>=0.1.1
+# PyYAML>=6.0
+
+# Optional: legacy MIDI utility (no longer required for direct mido extraction)
+# pretty_midi>=0.2.10
