@@ -1306,7 +1306,7 @@ def compute_lyric_words(job_dir: Path, vocal_envelope: list[float] | None = None
         return result
 
     # Never read a legacy cache, look up sidecars or initialize Whisper for a dead vocal stem.
-    if (not path and vocal_audio is None) or not vocal.get("active") or vocal.get("relRms", 0) < MIN_REL_RMS or not vocal_envelope:
+    if not vocal.get("active") or vocal.get("relRms", 0) < MIN_REL_RMS or not vocal_envelope:
         return save(empty)
     if not filename and (job_dir / "result.json").is_file():
         filename = json.loads((job_dir / "result.json").read_text(encoding="utf-8")).get("filename", "")
@@ -1322,6 +1322,8 @@ def compute_lyric_words(job_dir: Path, vocal_envelope: list[float] | None = None
             return save({**empty, "source": "lrc", "reliability": 1.0, "words": words})
         if lyrics_path:
             raise ValueError("The selected LRC has no timed lyrics inside the song.")
+    if not path and vocal_audio is None:
+        return save(empty)
     stamp = [path.name, path.stat().st_size, path.stat().st_mtime_ns, hz] if path is not None else None
     models = _whisper_models()
     if stamp is not None:

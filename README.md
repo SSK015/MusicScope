@@ -22,7 +22,7 @@
 ---
 
 - **Instant Audio-to-MV**: Turn any song into a polished music video automatically, with no editing or prompts.
-- **Ultra-Fast on Your Computer**: Create full music videos in moments, completely offline and private.
+- **Ultra-Fast on Your Computer (only 5 seconds for a 4-minute song)**: Create full music videos in moments, completely offline and private.
 - **Music-Aware Visuals**: Automatically weaves each song's instruments, chords, lyrics, and cover art into a tailored visual stage.
 
 ---
