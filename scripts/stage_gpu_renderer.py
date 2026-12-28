@@ -153,7 +153,7 @@ def _find_font_file(kind: str) -> str | None:
     elif kind == "sans":
         cands = ["segoeui.ttf", "arial.ttf"]
     elif kind == "cjk":
-        cands = ["YuGothB.ttc", "meiryob.ttc", "msyhbd.ttc", "msyh.ttc", "msgothic.ttc"]
+        cands = ["msyhbd.ttc", "msyh.ttc", "NotoSansSC-VF.ttf", "YuGothB.ttc", "meiryob.ttc", "msgothic.ttc"]
     else:
         cands = ["segoeui.ttf"]
     for name in cands:
